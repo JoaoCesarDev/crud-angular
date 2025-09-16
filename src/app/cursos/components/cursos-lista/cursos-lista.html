@@ -1,0 +1,43 @@
+<mat-table mat-table [dataSource]="cursos" >
+   <!-- Name Column -->
+  <ng-container matColumnDef="_id">
+    <mat-header-cell mat-header-cell *matHeaderCellDef> ID </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let curso"> {{ curso._id }} </mat-cell>
+  </ng-container>
+   <!-- Name Column -->
+  <ng-container matColumnDef="nome">
+    <mat-header-cell mat-header-cell *matHeaderCellDef> Nome </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let curso"> {{ curso.nome }} </mat-cell>
+  </ng-container>
+
+  <!-- Weight Column -->
+  <ng-container matColumnDef="categoria">
+    <mat-header-cell mat-header-cell *matHeaderCellDef> Categoria </mat-header-cell>
+    <mat-cell mat-cell *matCellDef="let curso"> {{ curso.categoria }}
+    <mat-icon aria-hidden="false" aria-label="Categoria do Curso" fontIcon="{{curso.categoria | category}}"></mat-icon>
+    </mat-cell>
+
+  </ng-container>
+  <ng-container matColumnDef="actions">
+    <mat-header-cell *matHeaderCellDef class="action-column-header">
+       <button matMiniFab color="primary" aria-label="Adicionar um curso" (click)="onAdd()">
+        <mat-icon >add</mat-icon>
+      </button>
+    </mat-header-cell>
+
+    <mat-cell *matCellDef="let curso" class="action-column">
+      <button mat-icon-button color="primary" aria-label="Editar curso" (click)="onEdit(curso)">
+        <mat-icon >edit</mat-icon>
+      </button>
+      <button mat-icon-button class="warning" aria-label="Remover curso" (click)="onRemove(curso)">
+        <mat-icon >delete</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+  <mat-header-row mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]"
+                 showFirstLastButtons
+                 aria-label="Select page of periodic elements">
+</mat-paginator>
+</mat-table>

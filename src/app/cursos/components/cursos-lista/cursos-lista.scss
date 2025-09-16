@@ -1,0 +1,18 @@
+matMiniFab{
+  width: 36px;
+  height: 36px;
+}
+.mat-table{
+  overflow: auto;
+  max-height: 600%;
+}
+.action-column{
+  flex: 0 0 115px;
+}
+.warning{
+color: red;
+}
+.action-column-header{
+   flex: 0 0 90px;
+
+}

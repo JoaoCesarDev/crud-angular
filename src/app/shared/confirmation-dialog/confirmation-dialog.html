@@ -1,0 +1,9 @@
+
+<mat-dialog-content>
+  <p>{{data}}</p>
+</mat-dialog-content>
+<mat-dialog-actions [align]="'center'">
+  <button matButton="elevated" color="primary" (click)="onConfirm(true)">Sim</button>
+  <button matButton="elevated" color="warn" (click)="onConfirm(false)" cdkFocusInitial>Não</button>
+</mat-dialog-actions>
+

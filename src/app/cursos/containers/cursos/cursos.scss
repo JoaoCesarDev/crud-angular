@@ -1,18 +1,22 @@
 @use '@angular/material' as mat;
-
 .elevation{
    @include mat.elevation(10);
 }
+
+.column-felx{
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+}
 .wrapper-card {
       padding-top: 1%;
-      padding-left: 0.5%;
-      padding-bottom: 0.5%;
-      padding-right: 0.5%;
+      padding-left: 1%;
+      padding-bottom: 1%;
+      padding-right: 1%;
       display: flex;
-      justify-content: left;
-      align-items: left;
       height: auto;
-      width: 100%;
+      max-width: 80%;
+      margin: 2em auto;
       @include mat.elevation(10);
     }
 .spinner{
@@ -30,4 +34,7 @@
 }
 @keyframes spin{
   to{transform: rotate(360deg);}
+}
+mat-toolbar{
+  justify-content: center;
 }

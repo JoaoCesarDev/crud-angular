@@ -1,0 +1,83 @@
+<mat-card>
+    <mat-card-content>
+       <mat-toolbar color="primary">
+          <mat-card-title ><b>Detalhes do Curso</b></mat-card-title>
+      </mat-toolbar>
+    <form [formGroup]="form" class="min-width">
+      <mat-form-field class="full-width">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="nome" #nome>
+        <mat-hint align="end">{{nome.value.length || 0}} de 50</mat-hint>
+        @if (form.get('nome')?.invalid){
+        <div><mat-error>{{formUtils.getErrorMessage(form,'nome')}}</mat-error></div>
+
+      }
+      </mat-form-field>
+
+      <mat-form-field class="full-width">
+        <mat-label>Categoria</mat-label>
+        <mat-select formControlName="categoria">
+
+          <mat-option value="Front-End">Front-End</mat-option>
+          <mat-option value="Back-End">Back-End</mat-option>
+        </mat-select>
+         @if (form.get('categoria')?.invalid){
+        <div><mat-error>{{formUtils.getErrorMessage(form,'categoria')}}</mat-error></div>
+       }
+        </mat-form-field>
+        <mat-toolbar color="#fff;">
+          <mat-card-title ><b>Aulas</b></mat-card-title>
+          <button mat-icon-button color="primary" (click)="adicionarAula()">
+            <mat-icon aria-label="Adicionar uma nova aula">add</mat-icon>
+          </button>
+        </mat-toolbar>
+        @if (formUtils.isFormArrayRequired(form,'aulas')) {
+        <mat-error style="text-align: left;">Adicione pelo menos uma aula.</mat-error>
+        }
+
+        <div class="container"
+        formArrayName="aulas">
+        @for(aula of getAulasFormArray(); track aula; let i = $index){
+          <div [formGroupName]="i">
+            <div style="width: 60%; display: inline-block;">
+             <mat-form-field class="full-width">
+              <mat-label>Nome da Aula</mat-label>
+              <input matInput formControlName="nome">
+              <mat-hint align="end">{{aula.get('nome')?.value.length || 0}} de 100</mat-hint>
+              @if (getAulasFormArray()[i].get('nome')?.invalid){
+            <mat-error>{{formUtils.getFormArrayFieldErrorMessage(form,'aulas','nome',i)}}</mat-error>
+             }
+            </mat-form-field>
+            </div>
+
+            <div style="width: 30%; display: inline-block; margin: 0 16px;">
+            <mat-form-field class="full-width">
+              <mat-label>URL</mat-label>
+              <span matPrefix>https://www.youtube.com/</span>
+              <input matInput formControlName="enderecoUrl">
+               @if (getAulasFormArray()[i].get('enderecoUrl')?.invalid){
+            <mat-error>{{formUtils.getFormArrayFieldErrorMessage(form,'aulas','enderecoUrl',i)}}</mat-error>
+             }
+            </mat-form-field>
+            </div>
+
+
+            <div style="width: 1%; display: inline-block; margin: 0 16px;">
+
+              <button mat-icon-button color="warn" (click)="removerAula(i)">
+                <mat-icon aria-label="Remover aula">delete</mat-icon>
+              </button>
+
+            </div>
+          </div>
+        }
+        </div>
+
+    </form>
+
+  </mat-card-content>
+  <mat-card-actions>
+      <button mat-raised-button color="primary" style="margin-right: 1%;" (click)="onSubmit()">Adicionar</button>
+      <button mat-raised-button (click)="formUtils.onCancel()">Cancelar</button>
+  </mat-card-actions>
+</mat-card>

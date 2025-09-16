@@ -1,0 +1,5 @@
+[{"_id":"01", "nome":"Java", "categoria":"Back-End"},
+{"_id":"02", "nome":"Angular", "categoria":"Front-End"},
+{"_id":"03", "nome":"Linux", "categoria":"Sistema Operacional"},
+{"_id":"04", "nome":"CorelDraw", "categoria":"Design Gráfico"}
+]

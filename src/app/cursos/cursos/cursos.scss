@@ -1,0 +1,33 @@
+@use '@angular/material' as mat;
+
+.elevation{
+   @include mat.elevation(10);
+}
+.wrapper-card {
+      padding-top: 1%;
+      padding-left: 0.5%;
+      padding-bottom: 0.5%;
+      padding-right: 0.5%;
+      display: flex;
+      justify-content: left;
+      align-items: left;
+      height: auto;
+      width: 100%;
+      @include mat.elevation(10);
+    }
+.spinner{
+  padding-top: 25px;
+}
+.example-margin {
+  display: block;
+  margin: 0 auto;
+  border: 8px solid rgba($color: #000, $alpha: 0.01);
+  border-left-color: #03300B;
+  border-radius: 50%;
+  height: 60px;
+  width: 60px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin{
+  to{transform: rotate(360deg);}
+}
